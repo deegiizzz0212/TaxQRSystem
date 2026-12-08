@@ -21,14 +21,13 @@
                 </span>
             </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Цэс нээх">
-                ☰
-            </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Цэс нээх">☰</button>
 
             <nav class="nav" id="nav">
                 <a href="#home" onclick="goHome()">Нүүр</a>
                 <a href="#services">Үйлчилгээ</a>
                 <a href="#faq">Асуулт хариулт</a>
+                <a href="#feedback">Санал хүсэлт</a>
                 <a href="#contact">Холбоо барих</a>
             </nav>
         </div>
@@ -47,12 +46,9 @@
 
                 <div class="search-box">
                     <span>⌕</span>
-                    <input
-                        type="search"
-                        id="searchInput"
+                    <input type="search" id="searchInput"
                         placeholder="Мэдээлэл хайх..."
-                        aria-label="Татварын мэдээлэл хайх"
-                    >
+                        aria-label="Татварын мэдээлэл хайх">
                     <button onclick="searchInfo()">Хайх</button>
                 </div>
             </div>
@@ -118,6 +114,30 @@
                     <p>Иргэдийн хамгийн их асуудаг асуултууд.</p>
                 </div>
                 <div class="faq-list" id="faqList"></div>
+            </div>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section class="section container" id="feedback">
+            <div class="contact-panel">
+                <div>
+                    <span class="eyebrow">ИРГЭДИЙН ОРОЛЦОО</span>
+                    <h2>Санал хүсэлтээ илгээнэ үү.</h2>
+                    <p>
+                        Татварын үйлчилгээтэй холбоотой санал,
+                        хүсэлт, гомдол болон асуултаа бидэнд илгээгээрэй.
+                    </p>
+                </div>
+
+                <div>
+                    <a href="https://forms.gle/LygNQq57Nv5oWj3A9"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="primary-button"
+                       style="display:inline-block; text-decoration:none;">
+                        Санал хүсэлт илгээх →
+                    </a>
+                </div>
             </div>
         </section>
 
