@@ -382,3 +382,125 @@ document.addEventListener("DOMContentLoaded", function() {
 
     console.log("TaxQRSystem successfully loaded.");
 });
+
+// ======================================
+// FAQ - TOGGLE ANSWERS
+// ======================================
+
+function toggleFAQ(button) {
+    const answer = button.nextElementSibling;
+
+    if (!answer) return;
+
+    answer.classList.toggle("active");
+
+    if (answer.classList.contains("active")) {
+        button.textContent = button.textContent.replace("+", "−");
+    } else {
+        button.textContent = button.textContent.replace("−", "+");
+    }
+}
+
+// ======================================
+// ADMIN LOGIN
+// ======================================
+
+// DEMO нууц үг: admin123
+
+function adminLogin() {
+    const password = document.getElementById("adminPassword");
+    const panel = document.getElementById("adminPanel");
+
+    if (!password || !panel) return;
+
+    if (password.value === "admin123") {
+        panel.hidden = false;
+        password.value = "";
+        alert("Admin хэсэгт амжилттай нэвтэрлээ!");
+    } else {
+        alert("Нууц үг буруу байна!");
+    }
+}
+
+// ======================================
+// ADMIN LOGOUT
+// ======================================
+
+function adminLogout() {
+    const panel = document.getElementById("adminPanel");
+
+    if (panel) {
+        panel.hidden = true;
+    }
+
+    alert("Admin хэсгээс гарлаа.");
+}
+
+// ======================================
+// ADMIN - МЭДЭЭЛЭЛ ХАДГАЛАХ
+// ======================================
+
+function saveAdminInfo() {
+    const category = document.getElementById("adminCategory").value;
+    const title = document.getElementById("adminTitle").value.trim();
+    const detail = document.getElementById("adminDetail").value.trim();
+
+    if (!title || !detail) {
+        alert("Гарчиг болон тайлбараа бүрэн оруулна уу!");
+        return;
+    }
+
+    const savedInfo = {
+        title: title,
+        detail: detail
+    };
+
+    localStorage.setItem(
+        "taxAdmin_" + category,
+        JSON.stringify(savedInfo)
+    );
+
+    alert("Мэдээлэл амжилттай хадгалагдлаа!");
+}
+
+// ======================================
+// ADMIN - МЭДЭЭЛЭЛ УДИРДАХ
+// ======================================
+
+function adminLogin() {
+    const password = document.getElementById("adminPassword");
+    const panel = document.getElementById("adminPanel");
+
+    if (password.value === "admin123") {
+        panel.hidden = false;
+        password.value = "";
+        alert("Admin хэсэгт амжилттай нэвтэрлээ!");
+    } else {
+        alert("Нууц үг буруу байна!");
+    }
+}
+
+function adminLogout() {
+    document.getElementById("adminPanel").hidden = true;
+    alert("Admin хэсгээс гарлаа.");
+}
+
+function saveAdminInfo() {
+    const category = document.getElementById("adminCategory").value;
+    const title = document.getElementById("adminTitle").value.trim();
+    const detail = document.getElementById("adminDetail").value.trim();
+
+    if (!title || !detail) {
+        alert("Гарчиг болон тайлбараа бүрэн оруулна уу!");
+        return;
+    }
+
+    const savedInfo = { title, detail };
+
+    localStorage.setItem(
+        "taxAdmin_" + category,
+        JSON.stringify(savedInfo)
+    );
+
+    alert("Мэдээлэл амжилттай хадгалагдлаа!");
+}
