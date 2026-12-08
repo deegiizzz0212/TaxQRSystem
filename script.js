@@ -5,9 +5,13 @@
 // TAX QR SYSTEM - INFORMATION DATABASE
 // ======================================
 
+// Газрын зураг (Сонгинохайрхан дүүргийн Татварын хэлтэс)
+const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3129.5312867332786!2d106.81793797129376!3d47.91125141965636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96ed54bf7ed569%3A0xad20fe539f769125!2z0KHQvtC90LPQuNC90L7RhdCw0LnRgNGF0LDQvSDQlNKv0q_RgNCz0LjQudC9INCi0LDRgtCy0LDRgNGL0L0g0YXRjdC70YLRjdGBIC8gU29uZ2lub2toYWlya2FobiBEaXN0cmljdCBUYXggT2ZmaWNl!5e1!3m2!1sen!2smn!4v1796703292517!5m2!1sen!2smn";
+const MAP_LINK_URL = "https://www.google.com/maps/search/?api=1&query=47.91125141965636,106.81793797129376";
+
 const informationData = {
     mission: {
-        title: "🎯 Эрхэм зорилго",
+        title: "Эрхэм зорилго",
         description: "Сонгинохайрхан дүүргийн Татварын хэлтсийн эрхэм зорилго, чиг үүргийн мэдээлэл.",
         items: [
             {
@@ -22,7 +26,7 @@ const informationData = {
     },
 
     report: {
-        title: "📊 Тайлан, үнэлгээ",
+        title: "Тайлан, үнэлгээ",
         description: "Байгууллагын үйл ажиллагааны тайлан, үнэлгээтэй холбоотой мэдээлэл.",
         items: [
             {
@@ -37,7 +41,7 @@ const informationData = {
     },
 
     complaint: {
-        title: "📝 Өргөдөл, гомдол",
+        title: "Өргөдөл, гомдол",
         description: "Иргэд өргөдөл, гомдол гаргахтай холбоотой мэдээлэл.",
         items: [
             {
@@ -56,7 +60,7 @@ const informationData = {
     },
 
     antiCorruption: {
-        title: "⚖️ Авлигын эсрэг үйл ажиллагаа",
+        title: "Авлигын эсрэг үйл ажиллагаа",
         description: "Авлигаас урьдчилан сэргийлэх, шударга байдлыг дэмжих мэдээлэл.",
         items: [
             {
@@ -71,7 +75,7 @@ const informationData = {
     },
 
     transparency: {
-        title: "🏛️ Үйл ажиллагааны ил тод байдал",
+        title: "Үйл ажиллагааны ил тод байдал",
         description: "Байгууллагын үйл ажиллагаа, шийдвэр болон нээлттэй мэдээлэл.",
         items: [
             {
@@ -90,7 +94,7 @@ const informationData = {
     },
 
     procurement: {
-        title: "📋 Худалдан авах ажиллагаа",
+        title: "Худалдан авах ажиллагаа",
         description: "Байгууллагын худалдан авах ажиллагааны мэдээлэл.",
         items: [
             {
@@ -109,7 +113,7 @@ const informationData = {
     },
 
     budget: {
-        title: "💰 Төсөв, санхүү",
+        title: "Төсөв, санхүү",
         description: "Байгууллагын төсөв, санхүүгийн мэдээлэл.",
         items: [
             {
@@ -124,7 +128,7 @@ const informationData = {
     },
 
     glass: {
-        title: "🔍 Шилэн данс",
+        title: "Шилэн данс",
         description: "Төсөв, санхүүгийн мэдээллийн ил тод байдлыг хангах шилэн дансны мэдээлэл.",
         items: [
             {
@@ -136,12 +140,14 @@ const informationData = {
     },
 
     contact: {
-        title: "📞 Холбоо барих",
+        title: "Холбоо барих",
         description: "Сонгинохайрхан дүүргийн Татварын хэлтсийн холбоо барих мэдээлэл.",
         items: [
             {
                 name: "Утас",
-                detail: "89836626"
+                detail: "8983-6626",
+                link: "tel:89836626",
+                linkText: "Шууд залгах"
             },
             {
                 name: "Ажиллах цаг",
@@ -149,9 +155,12 @@ const informationData = {
             },
             {
                 name: "Хаяг",
-                detail: "Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо."
+                detail: "Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо.",
+                link: MAP_LINK_URL,
+                linkText: "Чиглэл авах"
             }
-        ]
+        ],
+        map: true
     }
 };
 
@@ -176,32 +185,61 @@ function escapeHTML(value) {
 
 
 // ======================================
+// ICONS (index.html дахь SVG sprite)
+// ======================================
+
+const categoryIcons = {
+    mission: "i-target",
+    report: "i-chart",
+    complaint: "i-file",
+    antiCorruption: "i-scale",
+    transparency: "i-landmark",
+    procurement: "i-clipboard",
+    budget: "i-wallet",
+    glass: "i-glass",
+    contact: "i-phone"
+};
+
+function iconSVG(id) {
+    return `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+}
+
+function setActiveCard(category) {
+    document.querySelectorAll(".service-card").forEach(function(card) {
+        card.classList.toggle("active", card.dataset.category === category);
+    });
+}
+
+function closeMenu() {
+    const navMenu = document.getElementById("navMenu");
+    const toggle = document.getElementById("menuToggle");
+
+    if (navMenu) navMenu.classList.remove("active");
+    if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Цэс нээх");
+    }
+}
+
+
+// ======================================
 // HOME
 // ======================================
 
-function goHome() {
-    const informationSection = document.getElementById("informationSection");
+function goHome(event) {
+    if (event) event.preventDefault();
+
     const searchResults = document.getElementById("searchResults");
-    const navMenu = document.getElementById("navMenu");
 
-    if (informationSection) {
-        informationSection.hidden = true;
-    }
+    closeCategory();
+    if (searchResults) searchResults.hidden = true;
 
-    if (searchResults) {
-        searchResults.hidden = true;
-    }
-
-    if (navMenu) {
-        navMenu.classList.remove("active");
-    }
+    closeMenu();
 
     const services = document.getElementById("services");
 
     if (services) {
-        services.scrollIntoView({
-            behavior: "smooth"
-        });
+        services.scrollIntoView({ behavior: "smooth" });
     }
 }
 
@@ -212,32 +250,28 @@ function goHome() {
 
 function showCategory(category) {
     const data = informationData[category];
-
-    if (!data) {
-        return;
-    }
-
     const content = document.getElementById("informationContent");
 
-    if (!content) {
-        return;
-    }
+    if (!data || !content) return;
 
-    const itemsHTML = data.items.map(function(item) {
+    const itemsHTML = data.items.map(function(item, index) {
         let linkHTML = "";
 
         if (item.link) {
+            const isWeb = /^https?:/i.test(item.link);
+            const text = item.linkText || "Албан ёсны системд нэвтрэх";
+            const attrs = isWeb ? ' target="_blank" rel="noopener noreferrer"' : "";
+
             linkHTML = `
-                <a href="${escapeHTML(item.link)}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Албан ёсны системд нэвтрэх →
+                <a href="${escapeHTML(item.link)}"${attrs}>
+                    ${escapeHTML(text)} ${iconSVG(isWeb ? "i-external" : "i-arrow")}
                 </a>
             `;
         }
 
         return `
             <div class="information-item">
+                <span class="num">${index + 1}</span>
                 <h3>${escapeHTML(item.name)}</h3>
                 <p>${escapeHTML(item.detail)}</p>
                 ${linkHTML}
@@ -246,31 +280,74 @@ function showCategory(category) {
     }).join("");
 
     content.innerHTML = `
-        <h2>${escapeHTML(data.title)}</h2>
-        <p>${escapeHTML(data.description)}</p>
-        ${itemsHTML}
+        <div class="info-head">
+            <span class="card-icon">${iconSVG(categoryIcons[category] || "i-file")}</span>
+            <div>
+                <h2 id="infoTitle">${escapeHTML(data.title)}</h2>
+                <p>${escapeHTML(data.description)}</p>
+            </div>
+        </div>
+        <div class="info-items${data.map ? " compact" : ""}">${itemsHTML}</div>
+        ${data.map ? `
+            <div class="info-map">
+                <iframe src="${escapeHTML(MAP_EMBED_URL)}"
+                        title="Сонгинохайрхан дүүргийн Татварын хэлтсийн байршил"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        ` : ""}
     `;
 
-    const searchResults = document.getElementById("searchResults");
-    const informationSection = document.getElementById("informationSection");
+    const modal = document.getElementById("informationSection");
 
-    if (searchResults) {
-        searchResults.hidden = true;
+    setActiveCard(category);
+    closeMenu();
+
+    if (!modal) return;
+
+    content.scrollTop = 0;
+    modal.classList.remove("closing");
+
+    if (typeof modal.showModal === "function") {
+        if (!modal.open) modal.showModal();
+    } else {
+        // Хуучин хөтчид зориулсан нөөц хувилбар
+        modal.setAttribute("open", "");
     }
 
-    if (informationSection) {
-        informationSection.hidden = false;
+    document.body.classList.add("modal-open");
 
-        informationSection.scrollIntoView({
-            behavior: "smooth"
-        });
+    const closeButton = modal.querySelector(".modal-close");
+    if (closeButton) closeButton.focus();
+}
+
+function closeCategory() {
+    const modal = document.getElementById("informationSection");
+
+    setActiveCard(null);
+
+    if (!modal || !modal.open || modal.classList.contains("closing")) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const finish = function() {
+        modal.classList.remove("closing");
+        if (typeof modal.close === "function") {
+            modal.close();
+        } else {
+            modal.removeAttribute("open");
+        }
+        document.body.classList.remove("modal-open");
+    };
+
+    if (reduceMotion) {
+        finish();
+        return;
     }
 
-    const navMenu = document.getElementById("navMenu");
-
-    if (navMenu) {
-        navMenu.classList.remove("active");
-    }
+    modal.classList.add("closing");
+    setTimeout(finish, 200);
 }
 
 
@@ -278,20 +355,35 @@ function showCategory(category) {
 // SEARCH
 // ======================================
 
+function highlight(text, keyword) {
+    const safe = escapeHTML(text);
+    const safeKeyword = escapeHTML(keyword).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    return safe.replace(new RegExp("(" + safeKeyword + ")", "gi"), "<mark>$1</mark>");
+}
+
+function quickSearch(keyword) {
+    const input = document.getElementById("searchInput");
+
+    if (!input) return;
+
+    input.value = keyword;
+    searchInfo();
+}
+
 function searchInfo() {
     const input = document.getElementById("searchInput");
     const resultsSection = document.getElementById("searchResults");
     const resultsList = document.getElementById("resultsList");
 
-    if (!input || !resultsSection || !resultsList) {
-        return;
-    }
+    if (!input || !resultsSection || !resultsList) return;
 
-    const keyword = input.value.trim().toLowerCase();
+    const rawKeyword = input.value.trim();
+    const keyword = rawKeyword.toLowerCase();
 
     if (!keyword) {
-        alert("Хайх мэдээллээ бичнэ үү.");
         input.focus();
+        input.placeholder = "Хайх үгээ бичнэ үү…";
         return;
     }
 
@@ -312,6 +404,7 @@ function searchInfo() {
             if (searchableText.includes(keyword)) {
                 results.push({
                     category: category,
+                    categoryTitle: data.title,
                     title: item.name,
                     detail: item.detail
                 });
@@ -319,36 +412,36 @@ function searchInfo() {
         });
     });
 
+    const heading = resultsSection.querySelector("h2");
+
+    if (heading) {
+        heading.innerHTML = `Хайлтын үр дүн <small>“${escapeHTML(rawKeyword)}” — ${results.length} илэрц</small>`;
+    }
+
     if (results.length > 0) {
         resultsList.innerHTML = results.map(function(item) {
             return `
-                <article>
-                    <h3>${escapeHTML(item.title)}</h3>
-                    <p>${escapeHTML(item.detail)}</p>
-                    <button onclick="showCategory('${item.category}')">
-                        Дэлгэрэнгүй үзэх →
+                <article class="result-card">
+                    <span class="result-cat">${escapeHTML(item.categoryTitle)}</span>
+                    <h3>${highlight(item.title, keyword)}</h3>
+                    <p>${highlight(item.detail, keyword)}</p>
+                    <button type="button" onclick="showCategory('${item.category}')">
+                        Дэлгэрэнгүй үзэх ${iconSVG("i-arrow")}
                     </button>
                 </article>
             `;
         }).join("");
     } else {
         resultsList.innerHTML = `
-            <p>Уучлаарай, таны хайсан мэдээлэл олдсонгүй.</p>
-            <p>Өөр түлхүүр үгээр дахин хайна уу.</p>
+            <div class="empty-state">
+                <strong>Уучлаарай, таны хайсан мэдээлэл олдсонгүй.</strong>
+                Өөр түлхүүр үгээр дахин хайна уу.
+            </div>
         `;
     }
 
-    const informationSection = document.getElementById("informationSection");
-
-    if (informationSection) {
-        informationSection.hidden = true;
-    }
-
     resultsSection.hidden = false;
-
-    resultsSection.scrollIntoView({
-        behavior: "smooth"
-    });
+    resultsSection.scrollIntoView({ behavior: "smooth" });
 }
 
 
@@ -358,29 +451,81 @@ function searchInfo() {
 
 function toggleMenu() {
     const navMenu = document.getElementById("navMenu");
+    const toggle = document.getElementById("menuToggle");
 
-    if (navMenu) {
-        navMenu.classList.toggle("active");
+    if (!navMenu) return;
+
+    const isOpen = navMenu.classList.toggle("active");
+
+    if (toggle) {
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Цэс хаах" : "Цэс нээх");
     }
 }
 
 
 // ======================================
-// KEYBOARD SEARCH
+// PAGE INIT
 // ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
-    const searchInput = document.getElementById("searchInput");
+    // Цэсний холбоос дарахад цэс хаагдана
+    document.querySelectorAll("#navMenu a").forEach(function(link) {
+        link.addEventListener("click", closeMenu);
+    });
 
-    if (searchInput) {
-        searchInput.addEventListener("keydown", function(event) {
-            if (event.key === "Enter") {
-                searchInfo();
-            }
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") closeMenu();
+    });
+
+    // Popup: гадна талд дарах, Esc товч
+    const modal = document.getElementById("informationSection");
+
+    if (modal) {
+        modal.addEventListener("click", function(event) {
+            // Backdrop дээр дарвал (dialog өөрөө target болно)
+            if (event.target === modal) closeCategory();
+        });
+
+        modal.addEventListener("cancel", function(event) {
+            event.preventDefault();
+            closeCategory();
+        });
+
+        modal.addEventListener("close", function() {
+            document.body.classList.remove("modal-open");
+            setActiveCard(null);
         });
     }
 
-    console.log("TaxQRSystem successfully loaded.");
+    // Гүйлгэх үед header-т сүүдэр нэмэх
+    const header = document.querySelector(".header");
+    const onScroll = function() {
+        if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Карт аажмаар гарч ирэх
+    if ("IntersectionObserver" in window) {
+        const targets = document.querySelectorAll(
+            ".section-heading, .service-card, .faq-item, .feedback-card, .contact-card"
+        );
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        targets.forEach(function(el, i) {
+            el.classList.add("reveal");
+            el.style.transitionDelay = (i % 3) * 60 + "ms";
+            observer.observe(el);
+        });
+    }
 });
 
 // ======================================
@@ -388,17 +533,15 @@ document.addEventListener("DOMContentLoaded", function() {
 // ======================================
 
 function toggleFAQ(button) {
+    const item = button.closest(".faq-item");
     const answer = button.nextElementSibling;
 
-    if (!answer) return;
+    if (!item || !answer) return;
 
-    answer.classList.toggle("active");
+    const isOpen = answer.classList.toggle("active");
 
-    if (answer.classList.contains("active")) {
-        button.textContent = button.textContent.replace("+", "−");
-    } else {
-        button.textContent = button.textContent.replace("−", "+");
-    }
+    item.classList.toggle("open", isOpen);
+    button.setAttribute("aria-expanded", String(isOpen));
 }
 
 // ======================================
