@@ -1,64 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Сонгинохайрхан дүүргийн Татварын хэлтсийн нээлттэй мэдээллийн цахим самбар">
+    <meta name="theme-color" content="#0f3d7a">
     <title>СХД | Нээлттэй мэдээлэл</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></symbol>
+        <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+        <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></symbol>
+        <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5"/><path d="M16 14h2"/></symbol>
+        <symbol id="i-glass" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    </defs>
+</svg>
+
+<a class="skip-link" href="#services">Үндсэн агуулга руу шилжих</a>
+
 <header class="header">
     <div class="container header-content">
-        <a href="#" class="logo" onclick="goHome()">
-            <span class="logo-icon">Т</span>
+        <a href="#top" class="logo" onclick="goHome(event)">
+            <img src="assets/logo-mark.svg" alt="" width="44" height="44">
             <span>
-                <strong>ТАТВАР</strong>
+                <strong>Татварын хэлтэс</strong>
                 <small>Сонгинохайрхан дүүрэг</small>
             </span>
         </a>
 
-        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-
-        <nav id="navMenu">
-            <a href="#" onclick="goHome()">Нүүр</a>
+        <nav id="navMenu" aria-label="Үндсэн цэс">
             <a href="#services">Мэдээллийн чиглэл</a>
             <a href="#faq">Асуулт, хариулт</a>
+            <a href="#feedback">Санал хүсэлт</a>
             <a href="#contact">Холбоо барих</a>
+            <a class="nav-cta" href="tel:89836626">
+                <svg class="icon"><use href="#i-phone"/></svg>
+                8983-6626
+            </a>
         </nav>
+
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()"
+                aria-label="Цэс нээх" aria-expanded="false" aria-controls="navMenu">
+            <svg class="icon icon-open"><use href="#i-menu"/></svg>
+            <svg class="icon icon-close"><use href="#i-close"/></svg>
+        </button>
     </div>
 </header>
 
-<main>
+<main id="top">
 
     <!-- НҮҮР ХЭСЭГ -->
     <section class="hero">
-        <div class="container">
-            <span class="hero-label">
-                СОНГИНОХАЙРХАН ДҮҮРГИЙН ТАТВАРЫН ХЭЛТЭС
-            </span>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="hero-label">
+                    <span class="dot" aria-hidden="true"></span>
+                    Сонгинохайрхан дүүргийн Татварын хэлтэс
+                </span>
 
-            <h1>Нээлттэй мэдээллийн<br>цахим самбар</h1>
+                <h1>Нээлттэй мэдээллийн <em>цахим самбар</em></h1>
 
-            <p>
-                Иргэд та бүхэн шаардлагатай мэдээллээ
-                нэг дороос хялбар, шуурхай аваарай.
-            </p>
+                <p>
+                    Иргэд та бүхэн шаардлагатай мэдээллээ
+                    нэг дороос хялбар, шуурхай аваарай.
+                </p>
 
-            <div class="search-box">
-                <input type="text" id="searchInput"
-                       placeholder="Мэдээлэл хайх...">
-                <button onclick="searchInfo()">Хайх</button>
+                <form class="search-box" role="search" onsubmit="searchInfo(); return false;">
+                    <svg class="icon" aria-hidden="true"><use href="#i-glass"/></svg>
+                    <label for="searchInput" class="sr-only">Мэдээлэл хайх</label>
+                    <input type="search" id="searchInput"
+                           placeholder="Жишээ нь: төсөв, гомдол, тендер…"
+                           autocomplete="off">
+                    <button type="submit">Хайх</button>
+                </form>
+
+                <div class="quick-tags" aria-label="Түгээмэл хайлт">
+                    <span>Түгээмэл:</span>
+                    <button type="button" onclick="quickSearch('төсөв')">Төсөв</button>
+                    <button type="button" onclick="quickSearch('гомдол')">Гомдол</button>
+                    <button type="button" onclick="quickSearch('тендер')">Тендер</button>
+                    <button type="button" onclick="quickSearch('тайлан')">Тайлан</button>
+                </div>
             </div>
+
+            <aside class="hero-card" aria-label="Шуурхай холбоос">
+                <h2>Шуурхай үйлчилгээ</h2>
+                <a class="quick-link" href="https://etax.mta.mn/" target="_blank" rel="noopener noreferrer">
+                    <span class="ql-icon"><svg class="icon"><use href="#i-laptop"/></svg></span>
+                    <span><strong>eTax систем</strong><small>Тайлан гаргах, өр шалгах</small></span>
+                    <svg class="icon ql-arrow"><use href="#i-external"/></svg>
+                </a>
+                <a class="quick-link" href="https://shilendans.gov.mn/" target="_blank" rel="noopener noreferrer">
+                    <span class="ql-icon"><svg class="icon"><use href="#i-glass"/></svg></span>
+                    <span><strong>Шилэн данс</strong><small>Санхүүгийн ил тод байдал</small></span>
+                    <svg class="icon ql-arrow"><use href="#i-external"/></svg>
+                </a>
+                <a class="quick-link" href="https://forms.gle/LygNQq57Nv5oWj3A9" target="_blank" rel="noopener noreferrer">
+                    <span class="ql-icon"><svg class="icon"><use href="#i-message"/></svg></span>
+                    <span><strong>Санал хүсэлт</strong><small>Цахимаар илгээх</small></span>
+                    <svg class="icon ql-arrow"><use href="#i-external"/></svg>
+                </a>
+                <a class="quick-link" href="tel:89836626">
+                    <span class="ql-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+                    <span><strong>8983-6626</strong><small>Даваа–Баасан, 08:00–17:00</small></span>
+                    <svg class="icon ql-arrow"><use href="#i-arrow"/></svg>
+                </a>
+            </aside>
         </div>
     </section>
 
     <!-- ХАЙЛТ -->
-    <section class="container search-section"
-             id="searchResults" hidden>
-        <h2>Хайлтын үр дүн</h2>
+    <section class="container search-section" id="searchResults" hidden aria-live="polite">
+        <div class="search-head">
+            <h2>Хайлтын үр дүн</h2>
+            <button type="button" class="text-button" onclick="goHome()">Хаах</button>
+        </div>
         <div id="resultsList"></div>
     </section>
 
@@ -66,127 +146,158 @@
     <section class="container services" id="services">
 
         <div class="section-heading">
-            <span>МЭДЭЭЛЛИЙН САН</span>
+            <span class="eyebrow">Мэдээллийн сан</span>
             <h2>Нээлттэй мэдээллийн чиглэлүүд</h2>
             <p>Доорх хэсгээс өөрт хэрэгтэй мэдээллээ сонгоно уу.</p>
         </div>
 
         <div class="service-grid">
 
-            <button class="service-card" onclick="showCategory('mission')">
-                <span>🎯</span>
+            <button class="service-card" data-category="mission" onclick="showCategory('mission')">
+                <span class="card-icon"><svg class="icon"><use href="#i-target"/></svg></span>
                 <h3>Эрхэм зорилго</h3>
                 <p>Байгууллагын зорилго, чиг үүрэг</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('report')">
-                <span>📊</span>
+            <button class="service-card" data-category="report" onclick="showCategory('report')">
+                <span class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
                 <h3>Тайлан, үнэлгээ</h3>
                 <p>Үйл ажиллагааны тайлан, үнэлгээ</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('complaint')">
-                <span>📝</span>
+            <button class="service-card" data-category="complaint" onclick="showCategory('complaint')">
+                <span class="card-icon"><svg class="icon"><use href="#i-file"/></svg></span>
                 <h3>Өргөдөл, гомдол</h3>
                 <p>Өргөдөл, гомдол гаргах мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('antiCorruption')">
-                <span>⚖️</span>
+            <button class="service-card" data-category="antiCorruption" onclick="showCategory('antiCorruption')">
+                <span class="card-icon"><svg class="icon"><use href="#i-scale"/></svg></span>
                 <h3>Авлигын эсрэг үйл ажиллагаа</h3>
                 <p>Авлигаас урьдчилан сэргийлэх мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('transparency')">
-                <span>🏛️</span>
+            <button class="service-card" data-category="transparency" onclick="showCategory('transparency')">
+                <span class="card-icon"><svg class="icon"><use href="#i-landmark"/></svg></span>
                 <h3>Үйл ажиллагааны ил тод байдал</h3>
                 <p>Байгууллагын нээлттэй мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('procurement')">
-                <span>📋</span>
+            <button class="service-card" data-category="procurement" onclick="showCategory('procurement')">
+                <span class="card-icon"><svg class="icon"><use href="#i-clipboard"/></svg></span>
                 <h3>Худалдан авах ажиллагаа</h3>
                 <p>Худалдан авах ажиллагааны мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('budget')">
-                <span>💰</span>
+            <button class="service-card" data-category="budget" onclick="showCategory('budget')">
+                <span class="card-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
                 <h3>Төсөв, санхүү</h3>
                 <p>Төсөв, санхүүгийн мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('glass')">
-                <span>🔍</span>
+            <button class="service-card" data-category="glass" onclick="showCategory('glass')">
+                <span class="card-icon"><svg class="icon"><use href="#i-glass"/></svg></span>
                 <h3>Шилэн данс</h3>
                 <p>Шилэн дансны мэдээлэл</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
-            <button class="service-card" onclick="showCategory('contact')">
-                <span>📞</span>
+            <button class="service-card" data-category="contact" onclick="showCategory('contact')">
+                <span class="card-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
                 <h3>Холбоо барих</h3>
                 <p>Хаяг, утас, ажиллах цаг</p>
-                <b>Дэлгэрэнгүй →</b>
+                <b>Дэлгэрэнгүй <svg class="icon"><use href="#i-arrow"/></svg></b>
             </button>
 
         </div>
+
     </section>
 
-    <!-- МЭДЭЭЛЛИЙН ДЭЛГЭРЭНГҮЙ -->
-    <section class="container information-section"
-             id="informationSection" hidden>
-        <button class="back-button" onclick="goHome()">← Буцах</button>
-        <div id="informationContent"></div>
-    </section>
+    <!-- МЭДЭЭЛЛИЙН ДЭЛГЭРЭНГҮЙ (POPUP) -->
+    <dialog class="info-modal" id="informationSection" aria-labelledby="infoTitle">
+        <div class="info-modal-box">
+            <button type="button" class="modal-close" onclick="closeCategory()" aria-label="Хаах">
+                <svg class="icon"><use href="#i-close"/></svg>
+            </button>
+            <div id="informationContent"></div>
+            <div class="modal-footer">
+                <button type="button" class="back-button" onclick="closeCategory()">
+                    <svg class="icon"><use href="#i-back"/></svg>
+                    Буцах
+                </button>
+            </div>
+        </div>
+    </dialog>
 
     <!-- FAQ -->
     <section id="faq" class="faq-section">
-        <h2>❓ Түгээмэл асуулт, хариулт</h2>
-        <p>Иргэдийн хамгийн их асуудаг асуултууд</p>
-
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFAQ(this)">
-                Татварын тайлангаа хаана гаргах вэ? +
-            </button>
-            <div class="faq-answer">
-                eTax цахим системд нэвтэрч татварын тайлангаа гаргах боломжтой.
-                <a href="https://etax.mta.mn/" target="_blank">
-                    eTax системд нэвтрэх →
-                </a>
+        <div class="container faq-grid">
+            <div class="faq-intro">
+                <span class="eyebrow">Тусламж</span>
+                <h2>Түгээмэл асуулт, хариулт</h2>
+                <p>Иргэдийн хамгийн их асуудаг асуултууд</p>
+                <div class="faq-help">
+                    <svg class="icon"><use href="#i-help"/></svg>
+                    <div>
+                        <strong>Хариултаа олсонгүй юу?</strong>
+                        <a href="tel:89836626">8983-6626 дугаарт залгана уу</a>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFAQ(this)">
-                Татварын өрөө хэрхэн шалгах вэ? +
-            </button>
-            <div class="faq-answer">
-                eTax системд нэвтэрч өөрийн татварын өр төлбөрийг шалгана уу.
-            </div>
-        </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                        <span>Татварын тайлангаа хаана гаргах вэ?</span>
+                        <svg class="icon"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div>
+                            eTax цахим системд нэвтэрч татварын тайлангаа гаргах боломжтой.
+                            <a href="https://etax.mta.mn/" target="_blank" rel="noopener noreferrer">
+                                eTax системд нэвтрэх
+                                <svg class="icon"><use href="#i-external"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFAQ(this)">
-                Татвараа хэрхэн төлөх вэ? +
-            </button>
-            <div class="faq-answer">
-                eTax систем болон банкны цахим үйлчилгээг ашиглан татвараа төлөх боломжтой.
-            </div>
-        </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                        <span>Татварын өрөө хэрхэн шалгах вэ?</span>
+                        <svg class="icon"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div>eTax системд нэвтэрч өөрийн татварын өр төлбөрийг шалгана уу.</div>
+                    </div>
+                </div>
 
-        <div class="faq-item">
-            <button class="faq-question" onclick="toggleFAQ(this)">
-                Өргөдөл, гомдол хэрхэн гаргах вэ? +
-            </button>
-            <div class="faq-answer">
-                Холбогдох байгууллагад бичгээр эсвэл албан ёсны цахим сувгаар гаргана.
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                        <span>Татвараа хэрхэн төлөх вэ?</span>
+                        <svg class="icon"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div>eTax систем болон банкны цахим үйлчилгээг ашиглан татвараа төлөх боломжтой.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)" aria-expanded="false">
+                        <span>Өргөдөл, гомдол хэрхэн гаргах вэ?</span>
+                        <svg class="icon"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div>Холбогдох байгууллагад бичгээр эсвэл албан ёсны цахим сувгаар гаргана.</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -194,7 +305,7 @@
     <!-- ADMIN -->
     <section id="adminSection" class="admin-section">
 
-        <h2>⚙️ Админ удирдлага</h2>
+        <h2>Админ удирдлага</h2>
         <p>Мэдээллийн удирдлагын хэсэг</p>
 
         <div class="admin-login">
@@ -208,7 +319,7 @@
 
         <div id="adminPanel" hidden>
 
-            <h3>📝 Мэдээлэл засварлах</h3>
+            <h3>Мэдээлэл засварлах</h3>
 
             <label for="adminCategory">Ангилал сонгох</label>
 
@@ -225,17 +336,10 @@
             </select>
 
             <label for="adminTitle">Мэдээллийн гарчиг</label>
-            <input
-                type="text"
-                id="adminTitle"
-                placeholder="Гарчиг"
-            >
+            <input type="text" id="adminTitle" placeholder="Гарчиг">
 
             <label for="adminDetail">Мэдээллийн тайлбар</label>
-            <textarea
-                id="adminDetail"
-                placeholder="Мэдээллийн дэлгэрэнгүй"
-            ></textarea>
+            <textarea id="adminDetail" placeholder="Мэдээллийн дэлгэрэнгүй"></textarea>
 
             <button onclick="saveAdminInfo()">Хадгалах</button>
             <button onclick="adminLogout()">Гарах</button>
@@ -243,70 +347,109 @@
         </div>
     </section>
 
-<!-- САНАЛ ХҮСЭЛТ -->
-<section class="feedback-section">
-    <div class="container">
-        <span>ИРГЭДИЙН ОРОЛЦОО</span>
-        <h2>Таны санал бидэнд чухал</h2>
-        <p>
-            Та санал, хүсэлт, өргөдөл болон гомдлоо
-            цахимаар илгээнэ үү.
-        </p>
+    <!-- САНАЛ ХҮСЭЛТ -->
+    <section class="feedback-section" id="feedback">
+        <div class="container feedback-card">
+            <div>
+                <span class="eyebrow eyebrow-light">Иргэдийн оролцоо</span>
+                <h2>Таны санал бидэнд чухал</h2>
+                <p>
+                    Та санал, хүсэлт, өргөдөл болон гомдлоо
+                    цахимаар илгээнэ үү.
+                </p>
+            </div>
 
-        <a
-            href="https://forms.gle/LygNQq57Nv5oWj3A9"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="feedback-button"
-        >
-            📝 Санал хүсэлт илгээх →
-        </a>
-    </div>
-</section>
+            <a href="https://forms.gle/LygNQq57Nv5oWj3A9"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="feedback-button">
+                <svg class="icon"><use href="#i-message"/></svg>
+                Санал хүсэлт илгээх
+                <svg class="icon"><use href="#i-arrow"/></svg>
+            </a>
+        </div>
+    </section>
 
     <!-- ХОЛБОО БАРИХ -->
     <section class="contact-section" id="contact">
         <div class="container">
-            <span>ХОЛБОО БАРИХ</span>
-            <h2>Танд туслахад бид бэлэн байна</h2>
+            <div class="section-heading">
+                <span class="eyebrow">Холбоо барих</span>
+                <h2>Танд туслахад бид бэлэн байна</h2>
+            </div>
 
-           
-<div class="contact-grid">
+            <div class="contact-grid">
+                <a class="contact-card" href="tel:89836626">
+                    <span class="card-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+                    <strong>Утас</strong>
+                    <p class="contact-value">8983-6626</p>
+                    <span class="contact-action">Шууд залгах <svg class="icon"><use href="#i-arrow"/></svg></span>
+                </a>
 
-    <div>
-        <strong>📞 Утас</strong>
-        <p>
-            <a href="tel:89836626">89836626 — Шууд залгах</a>
-        </p>
-    </div>
+                <div class="contact-card">
+                    <span class="card-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+                    <strong>Ажиллах цаг</strong>
+                    <p class="contact-value">08:00 – 17:00</p>
+                    <span class="contact-note">Даваа – Баасан гараг</span>
+                </div>
 
-    <div>
-        <strong>🕒 Ажиллах цаг</strong>
-        <p>08:00 – 17:00</p>
-    </div>
+                <a class="contact-card"
+                   href="#contact-map"
+                   onclick="document.getElementById('contact-map').scrollIntoView({behavior:'smooth', block:'center'}); return false;">
+                    <span class="card-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+                    <strong>Хаяг</strong>
+                    <p class="contact-value">СХД, 18-р хороо</p>
+                    <span class="contact-action">Газрын зураг харах <svg class="icon"><use href="#i-chevron"/></svg></span>
+                </a>
+            </div>
 
-    <div>
-        <strong>📍 Хаяг</strong>
-        <p>
-            <a
-                href="https://www.google.com/maps/search/?api=1&query=SonginoKhairkhan+District+18th+Khoroo+Ulaanbaatar+Mongolia"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Сонгинохайрхан дүүрэг, 18-р хороо — Газрын зураг харах
-            </a>
-        </p>
-    </div>
-
-</div>
-
+            <div class="map-card" id="contact-map">
+                <div class="map-frame">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3129.5312867332786!2d106.81793797129376!3d47.91125141965636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5d96ed54bf7ed569%3A0xad20fe539f769125!2z0KHQvtC90LPQuNC90L7RhdCw0LnRgNGF0LDQvSDQlNKv0q_RgNCz0LjQudC9INCi0LDRgtCy0LDRgNGL0L0g0YXRjdC70YLRjdGBIC8gU29uZ2lub2toYWlya2FobiBEaXN0cmljdCBUYXggT2ZmaWNl!5e1!3m2!1sen!2smn!4v1796703292517!5m2!1sen!2smn"
+                        title="Сонгинохайрхан дүүргийн Татварын хэлтсийн байршил"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+                <div class="map-info">
+                    <span class="card-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+                    <div>
+                        <strong>Сонгинохайрхан дүүргийн Татварын хэлтэс</strong>
+                        <p>Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо</p>
+                    </div>
+                    <a class="map-button"
+                       href="https://www.google.com/maps/search/?api=1&query=47.91125141965636,106.81793797129376"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Чиглэл авах
+                        <svg class="icon"><use href="#i-external"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
     </section>
 
 </main>
 
-<footer>
-    <p>© 2026 Сонгинохайрхан дүүргийн Татварын хэлтэс</p>
-    <small>Нээлттэй мэдээллийн цахим самбар</small>
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <img src="assets/logo-mark.svg" alt="" width="40" height="40">
+            <div>
+                <strong>Сонгинохайрхан дүүргийн Татварын хэлтэс</strong>
+                <small>Нээлттэй мэдээллийн цахим самбар</small>
+            </div>
+        </div>
+        <nav class="footer-links" aria-label="Доод цэс">
+            <a href="#services">Мэдээлэл</a>
+            <a href="#faq">Асуулт, хариулт</a>
+            <a href="#contact">Холбоо барих</a>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+        <p>© 2026 Сонгинохайрхан дүүргийн Татварын хэлтэс</p>
+    </div>
 </footer>
 
 <script src="script.js"></script>
