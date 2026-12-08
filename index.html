@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сонгинохайрхан дүүргийн Татварын хэлтсийн мэдээллийн цахим самбар">
+    <title>СХД | Татварын мэдээллийн систем</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo" onclick="goHome()">
+                <div class="logo-icon">Т</div>
+                <div>
+                    <strong>ТАТВАРЫН ХЭЛТЭС</strong>
+                    <small>Сонгинохайрхан дүүрэг</small>
+                </div>
+            </a>
+
+            <nav>
+                <a href="#" onclick="goHome()">Нүүр хуудас</a>
+                <a href="#services">Үйлчилгээ</a>
+                <a href="#information">Мэдээлэл</a>
+                <a href="#footer">Холбоо барих</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">ЦАХИМ МЭДЭЭЛЛИЙН САМБАР</span>
+
+                <h1>
+                    Татварын мэдээлэл<br>
+                    <span>нэг дороос</span>
+                </h1>
+
+                <p>
+                    Танд хэрэгтэй татварын үйлчилгээ, төлбөрийн заавар,
+                    бүрдүүлэх материал болон бусад мэдээллийг хялбархан аваарай.
+                </p>
+
+                <a href="#services" class="hero-button">
+                    Үйлчилгээ үзэх <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">
+                    <div class="hero-symbol">₮</div>
+                </div>
+                <div class="floating-card">
+                    <span>✓</span>
+                    <div>
+                        <strong>Цахим мэдээлэл</strong>
+                        <small>Хялбар, ойлгомжтой</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div>
+                <h2>Танд ямар мэдээлэл хэрэгтэй вэ?</h2>
+                <p>Хайх үг эсвэл үйлчилгээний нэрээ оруулна уу.</p>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Жишээ: татвар төлөх, тодорхойлолт..."
+                    oninput="searchInfo()"
+                >
+                <button onclick="searchInfo()">Хайх</button>
+            </div>
+        </section>
+
+        <section class="services-section" id="services">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">ҮЙЛЧИЛГЭЭ</span>
+                    <h2>Үндсэн мэдээллийн цэс</h2>
+                    <p>Өөрт хэрэгтэй мэдээллийн төрлөө сонгоно уу.</p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+
+                <button class="service-card" onclick="showInfo('service')">
+                    <div class="service-icon blue">🏢</div>
+                    <div class="service-text">
+                        <h3>Татварын үйлчилгээ</h3>
+                        <p>Татварын үйлчилгээний талаарх мэдээлэл</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="service-card" onclick="showInfo('payment')">
+                    <div class="service-icon green">💳</div>
+                    <div class="service-text">
+                        <h3>Татвар төлөх заавар</h3>
+                        <p>Төлбөр шалгах болон төлөх мэдээлэл</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="service-card" onclick="showInfo('document')">
+                    <div class="service-icon orange">📄</div>
+                    <div class="service-text">
+                        <h3>Бүрдүүлэх материал</h3>
+                        <p>Үйлчилгээ авахад шаардлагатай материал</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </button>
+
+                <button class="service-card" onclick="showInfo('contact')">
+                    <div class="service-icon purple">📞</div>
+                    <div class="service-text">
+                        <h3>Холбоо барих</h3>
+                        <p>Хаяг, утас болон ажиллах цагийн мэдээлэл</p>
+                    </div>
+                    <span class="card-arrow">→</span>
+                </button>
+
+            </div>
+        </section>
+
+        <section id="information" class="information-section">
+            <div class="welcome-content">
+                <div class="welcome-icon">👋</div>
+                <div>
+                    <h2>Тавтай морилно уу!</h2>
+                    <p>
+                        Дээрх цэснээс өөрт хэрэгтэй үйлчилгээг сонгож,
+                        дэлгэрэнгүй мэдээлэл авна уу.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="notice-section">
+            <div class="notice-icon">ℹ️</div>
+            <div>
+                <h3>Мэдээллийн сануулга</h3>
+                <p>
+                    Үйлчилгээний нөхцөл, бүрдүүлэх материал болон бусад
+                    мэдээллийг албан ёсны эх сурвалжаас нягтална уу.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="footer">
+        <div class="footer-inner">
+            <div>
+                <h3>СХД-ИЙН ТАТВАРЫН ХЭЛТЭС</h3>
+                <p>Мэдээллийн цахим самбар</p>
+            </div>
+
+            <div class="footer-right">
+                <p>© 2026 Бүх эрх хуулиар хамгаалагдсан.</p>
+                <small>Цахим мэдээллийн систем</small>
+            </div>
+        </div>
+    </footer>
+
+<section class="faq-section" id="faq">
+    <div class="faq-heading">
+        <span>ТУСЛАМЖ</span>
+        <h2>Түгээмэл асуулт, хариулт</h2>
+        <p>Танд хэрэгтэй мэдээллээ сонгоод хариултыг уншаарай.</p>
+    </div>
+
+    <div class="faq-list">
+
+        <details class="faq-item">
+            <summary>Татвараа хэрхэн төлөх вэ?</summary>
+            <p>Цахим татварын системд нэвтэрч татварын ногдол, төлбөрийн мэдээллээ шалган, боломжтой төлбөрийн сувгаар төлнө.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Татварын өрөө хэрхэн шалгах вэ?</summary>
+            <p>Цахим татварын системд нэвтэрч өөрийн татварын өр, төлбөрийн мэдээллээ шалгана.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Татварын тодорхойлолт хэрхэн авах вэ?</summary>
+            <p>Цахим татварын системээс тодорхойлолт авах боломжтой эсэх, шаардлагатай нөхцөлийг шалгана.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Татвар төлөгчөөр хэрхэн бүртгүүлэх вэ?</summary>
+            <p>Цахим татварын системд нэвтэрч бүртгэлийн зааврыг дагана. Шаардлагатай тохиолдолд татварын хэлтэст хандана.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Хаанаас тусламж авах вэ?</summary>
+            <p>Сонгинохайрхан дүүргийн Татварын хэлтэст 89836626 дугаараар холбогдоно.</p>
+        </details>
+
+    </div>
+
+    <div class="faq-link">
+        <a href="https://etax.mta.mn/" target="_blank">
+            Цахим татварын систем рүү очих →
+        </a>
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
