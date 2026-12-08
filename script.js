@@ -1,4 +1,10 @@
 
+"use strict";
+
+// ======================================
+// TAX QR SYSTEM - INFORMATION DATABASE
+// ======================================
+
 const informationData = {
     mission: {
         title: "🎯 Эрхэм зорилго",
@@ -14,57 +20,109 @@ const informationData = {
             }
         ]
     },
+
     report: {
         title: "📊 Тайлан, үнэлгээ",
         description: "Байгууллагын үйл ажиллагааны тайлан, үнэлгээтэй холбоотой мэдээлэл.",
         items: [
-            { name: "Үйл ажиллагааны тайлан", detail: "Байгууллагын тухайн жилийн үйл ажиллагааны тайлан, хэрэгжилтийн мэдээллийг энэ хэсэгт байршуулна." },
-            { name: "Гүйцэтгэлийн үнэлгээ", detail: "Үйл ажиллагааны үр дүн, зорилтын хэрэгжилтийн талаарх мэдээллийг энд байршуулна." }
+            {
+                name: "Үйл ажиллагааны тайлан",
+                detail: "Байгууллагын тухайн жилийн үйл ажиллагааны тайлан, хэрэгжилтийн мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Гүйцэтгэлийн үнэлгээ",
+                detail: "Үйл ажиллагааны үр дүн, зорилтын хэрэгжилтийн талаарх мэдээллийг энд байршуулна."
+            }
         ]
     },
+
     complaint: {
         title: "📝 Өргөдөл, гомдол",
         description: "Иргэд өргөдөл, гомдол гаргахтай холбоотой мэдээлэл.",
         items: [
-            { name: "Өргөдөл, хүсэлт гаргах", detail: "Өргөдөл, хүсэлтээ холбогдох байгууллагад бичгээр болон албан ёсны цахим сувгаар гаргана." },
-            { name: "Гомдол гаргах", detail: "Татварын үйлчилгээтэй холбоотой санал, гомдлоо холбогдох нэгжид гаргаж шийдвэрлүүлэх боломжтой." },
-            { name: "Анхаарах зүйл", detail: "Өргөдөл, гомдолдоо овог нэр, холбоо барих мэдээлэл, асуудлын тайлбараа тодорхой бичнэ үү." }
+            {
+                name: "Өргөдөл, хүсэлт гаргах",
+                detail: "Өргөдөл, хүсэлтээ холбогдох байгууллагад бичгээр болон албан ёсны цахим сувгаар гаргана."
+            },
+            {
+                name: "Гомдол гаргах",
+                detail: "Татварын үйлчилгээтэй холбоотой санал, гомдлоо холбогдох нэгжид гаргаж шийдвэрлүүлэх боломжтой."
+            },
+            {
+                name: "Анхаарах зүйл",
+                detail: "Өргөдөл, гомдолдоо овог нэр, холбоо барих мэдээлэл, асуудлын тайлбараа тодорхой бичнэ үү."
+            }
         ]
     },
+
     antiCorruption: {
         title: "⚖️ Авлигын эсрэг үйл ажиллагаа",
         description: "Авлигаас урьдчилан сэргийлэх, шударга байдлыг дэмжих мэдээлэл.",
         items: [
-            { name: "Авлигын эсрэг бодлого", detail: "Төрийн үйлчилгээг ил тод, шударга, хариуцлагатай хүргэх зарчмыг баримтална." },
-            { name: "Мэдээлэл өгөх", detail: "Авлига, ашиг сонирхлын зөрчилтэй холбоотой асуудлаар холбогдох эрх бүхий байгууллагад мэдээлэл гаргаж болно." }
+            {
+                name: "Авлигын эсрэг бодлого",
+                detail: "Төрийн үйлчилгээг ил тод, шударга, хариуцлагатай хүргэх зарчмыг баримтална."
+            },
+            {
+                name: "Мэдээлэл өгөх",
+                detail: "Авлига, ашиг сонирхлын зөрчилтэй холбоотой асуудлаар холбогдох эрх бүхий байгууллагад мэдээлэл гаргаж болно."
+            }
         ]
     },
+
     transparency: {
         title: "🏛️ Үйл ажиллагааны ил тод байдал",
         description: "Байгууллагын үйл ажиллагаа, шийдвэр болон нээлттэй мэдээлэл.",
         items: [
-            { name: "Байгууллагын үйл ажиллагаа", detail: "Байгууллагын бүтэц, чиг үүрэг, үйл ажиллагааны талаарх мэдээллийг энд байршуулна." },
-            { name: "Хүний нөөцийн мэдээлэл", detail: "Хүний нөөцийн бодлого, сонгон шалгаруулалттай холбоотой мэдээллийг энд байршуулна." },
-            { name: "Ил тод мэдээлэл", detail: "Хуулиар нээлттэй байхаар заасан мэдээллийг холбогдох журмын дагуу нийтэлнэ." }
+            {
+                name: "Байгууллагын үйл ажиллагаа",
+                detail: "Байгууллагын бүтэц, чиг үүрэг, үйл ажиллагааны талаарх мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Хүний нөөцийн мэдээлэл",
+                detail: "Хүний нөөцийн бодлого, сонгон шалгаруулалттай холбоотой мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Ил тод мэдээлэл",
+                detail: "Хуулиар нээлттэй байхаар заасан мэдээллийг холбогдох журмын дагуу нийтэлнэ."
+            }
         ]
     },
+
     procurement: {
         title: "📋 Худалдан авах ажиллагаа",
         description: "Байгууллагын худалдан авах ажиллагааны мэдээлэл.",
         items: [
-            { name: "Төлөвлөгөө", detail: "Худалдан авах ажиллагааны батлагдсан төлөвлөгөө, мэдээллийг энд байршуулна." },
-            { name: "Тендерийн мэдээлэл", detail: "Зарлагдсан тендер болон холбогдох мэдээллийг энд байршуулна." },
-            { name: "Үр дүн", detail: "Худалдан авах ажиллагааны үр дүн, тайланг энд байршуулна." }
+            {
+                name: "Төлөвлөгөө",
+                detail: "Худалдан авах ажиллагааны батлагдсан төлөвлөгөө, мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Тендерийн мэдээлэл",
+                detail: "Зарлагдсан тендер болон холбогдох мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Үр дүн",
+                detail: "Худалдан авах ажиллагааны үр дүн, тайланг энд байршуулна."
+            }
         ]
     },
+
     budget: {
         title: "💰 Төсөв, санхүү",
         description: "Байгууллагын төсөв, санхүүгийн мэдээлэл.",
         items: [
-            { name: "Төсвийн мэдээлэл", detail: "Батлагдсан төсөв, төсвийн хуваарилалт болон хэрэгжилтийн мэдээллийг энд байршуулна." },
-            { name: "Санхүүгийн тайлан", detail: "Санхүүгийн тайлан, холбогдох мэдээллийг энд байршуулна." }
+            {
+                name: "Төсвийн мэдээлэл",
+                detail: "Батлагдсан төсөв, төсвийн хуваарилалт болон хэрэгжилтийн мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Санхүүгийн тайлан",
+                detail: "Санхүүгийн тайлан, холбогдох мэдээллийг энд байршуулна."
+            }
         ]
     },
+
     glass: {
         title: "🔍 Шилэн данс",
         description: "Төсөв, санхүүгийн мэдээллийн ил тод байдлыг хангах шилэн дансны мэдээлэл.",
@@ -76,78 +134,160 @@ const informationData = {
             }
         ]
     },
+
     contact: {
         title: "📞 Холбоо барих",
         description: "Сонгинохайрхан дүүргийн Татварын хэлтсийн холбоо барих мэдээлэл.",
         items: [
-            { name: "Утас", detail: "89836626" },
-            { name: "Ажиллах цаг", detail: "Даваа–Баасан: 08:00–17:00" },
-            { name: "Хаяг", detail: "Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо." }
+            {
+                name: "Утас",
+                detail: "89836626"
+            },
+            {
+                name: "Ажиллах цаг",
+                detail: "Даваа–Баасан: 08:00–17:00"
+            },
+            {
+                name: "Хаяг",
+                detail: "Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо."
+            }
         ]
     }
 };
 
+
+// ======================================
+// HTML SECURITY
+// ======================================
+
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+    return String(value).replace(/[&<>"']/g, function(char) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
 
-function goHome() {
-    document.getElementById("informationSection").hidden = true;
-    document.getElementById("searchResults").hidden = true;
-
-    const nav = document.getElementById("navMenu");
-    if (nav) nav.classList.remove("active");
-
-    document.getElementById("services").scrollIntoView({
-        behavior: "smooth"
+        return entities[char];
     });
 }
 
+
+// ======================================
+// HOME
+// ======================================
+
+function goHome() {
+    const informationSection = document.getElementById("informationSection");
+    const searchResults = document.getElementById("searchResults");
+    const navMenu = document.getElementById("navMenu");
+
+    if (informationSection) {
+        informationSection.hidden = true;
+    }
+
+    if (searchResults) {
+        searchResults.hidden = true;
+    }
+
+    if (navMenu) {
+        navMenu.classList.remove("active");
+    }
+
+    const services = document.getElementById("services");
+
+    if (services) {
+        services.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+
+// ======================================
+// CATEGORY DETAILS
+// ======================================
+
 function showCategory(category) {
     const data = informationData[category];
-    if (!data) return;
+
+    if (!data) {
+        return;
+    }
 
     const content = document.getElementById("informationContent");
+
+    if (!content) {
+        return;
+    }
+
+    const itemsHTML = data.items.map(function(item) {
+        let linkHTML = "";
+
+        if (item.link) {
+            linkHTML = `
+                <a href="${escapeHTML(item.link)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Албан ёсны системд нэвтрэх →
+                </a>
+            `;
+        }
+
+        return `
+            <div class="information-item">
+                <h3>${escapeHTML(item.name)}</h3>
+                <p>${escapeHTML(item.detail)}</p>
+                ${linkHTML}
+            </div>
+        `;
+    }).join("");
 
     content.innerHTML = `
         <h2>${escapeHTML(data.title)}</h2>
         <p>${escapeHTML(data.description)}</p>
-        ${data.items.map(item => `
-            <div class="information-item">
-                <h3>${escapeHTML(item.name)}</h3>
-                <p>${escapeHTML(item.detail)}</p>
-                ${item.link ? `
-                    <a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">
-                        Албан ёсны системд нэвтрэх →
-                    </a>
-                ` : ""}
-            </div>
-        `).join("")}
+        ${itemsHTML}
     `;
 
-    document.getElementById("searchResults").hidden = true;
-    document.getElementById("informationSection").hidden = false;
+    const searchResults = document.getElementById("searchResults");
+    const informationSection = document.getElementById("informationSection");
 
-    document.getElementById("informationSection").scrollIntoView({
-        behavior: "smooth"
-    });
+    if (searchResults) {
+        searchResults.hidden = true;
+    }
 
-    const nav = document.getElementById("navMenu");
-    if (nav) nav.classList.remove("active");
+    if (informationSection) {
+        informationSection.hidden = false;
+
+        informationSection.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    const navMenu = document.getElementById("navMenu");
+
+    if (navMenu) {
+        navMenu.classList.remove("active");
+    }
 }
+
+
+// ======================================
+// SEARCH
+// ======================================
 
 function searchInfo() {
     const input = document.getElementById("searchInput");
-    const keyword = input.value.trim().toLowerCase();
-
     const resultsSection = document.getElementById("searchResults");
     const resultsList = document.getElementById("resultsList");
+
+    if (!input || !resultsSection || !resultsList) {
+        return;
+    }
+
+    const keyword = input.value.trim().toLowerCase();
 
     if (!keyword) {
         alert("Хайх мэдээллээ бичнэ үү.");
@@ -157,18 +297,21 @@ function searchInfo() {
 
     const results = [];
 
-    Object.entries(informationData).forEach(([category, data]) => {
-        data.items.forEach(item => {
-            const searchable = (
+    Object.entries(informationData).forEach(function(entry) {
+        const category = entry[0];
+        const data = entry[1];
+
+        data.items.forEach(function(item) {
+            const searchableText = (
                 data.title + " " +
                 data.description + " " +
                 item.name + " " +
                 item.detail
             ).toLowerCase();
 
-            if (searchable.includes(keyword)) {
+            if (searchableText.includes(keyword)) {
                 results.push({
-                    category,
+                    category: category,
                     title: item.name,
                     detail: item.detail
                 });
@@ -176,34 +319,66 @@ function searchInfo() {
         });
     });
 
-    resultsList.innerHTML = results.length
-        ? results.map(item => `
-            <article>
-                <h3>${escapeHTML(item.title)}</h3>
-                <p>${escapeHTML(item.detail)}</p>
-                <button onclick="showCategory('${item.category}')">
-                    Дэлгэрэнгүй үзэх →
-                </button>
-            </article>
-        `).join("")
-        : "<p>Уучлаарай, таны хайсан мэдээлэл олдсонгүй.</p>";
+    if (results.length > 0) {
+        resultsList.innerHTML = results.map(function(item) {
+            return `
+                <article>
+                    <h3>${escapeHTML(item.title)}</h3>
+                    <p>${escapeHTML(item.detail)}</p>
+                    <button onclick="showCategory('${item.category}')">
+                        Дэлгэрэнгүй үзэх →
+                    </button>
+                </article>
+            `;
+        }).join("");
+    } else {
+        resultsList.innerHTML = `
+            <p>Уучлаарай, таны хайсан мэдээлэл олдсонгүй.</p>
+            <p>Өөр түлхүүр үгээр дахин хайна уу.</p>
+        `;
+    }
 
-    document.getElementById("informationSection").hidden = true;
+    const informationSection = document.getElementById("informationSection");
+
+    if (informationSection) {
+        informationSection.hidden = true;
+    }
+
     resultsSection.hidden = false;
 
-    resultsSection.scrollIntoView({ behavior: "smooth" });
+    resultsSection.scrollIntoView({
+        behavior: "smooth"
+    });
 }
+
+
+// ======================================
+// MOBILE MENU
+// ======================================
 
 function toggleMenu() {
-    document.getElementById("navMenu").classList.toggle("active");
+    const navMenu = document.getElementById("navMenu");
+
+    if (navMenu) {
+        navMenu.classList.toggle("active");
+    }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+
+// ======================================
+// KEYBOARD SEARCH
+// ======================================
+
+document.addEventListener("DOMContentLoaded", function() {
     const searchInput = document.getElementById("searchInput");
 
     if (searchInput) {
-        searchInput.addEventListener("keydown", event => {
-            if (event.key === "Enter") searchInfo();
+        searchInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                searchInfo();
+            }
         });
     }
+
+    console.log("TaxQRSystem successfully loaded.");
 });
