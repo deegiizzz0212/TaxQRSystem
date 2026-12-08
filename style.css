@@ -764,3 +764,8 @@
     color: #0875d1;
     text-decoration: underline;
 }
+
+/* ADMIN SECTION - PUBLIC VIEW HIDE */
+#adminSection {
+    display: none !important;
+}
