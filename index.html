@@ -25,17 +25,27 @@
         <nav id="navMenu">
             <a href="#" onclick="goHome()">Нүүр</a>
             <a href="#services">Мэдээллийн чиглэл</a>
+            <a href="#faq">Асуулт, хариулт</a>
             <a href="#contact">Холбоо барих</a>
         </nav>
     </div>
 </header>
 
 <main>
+
+    <!-- НҮҮР ХЭСЭГ -->
     <section class="hero">
         <div class="container">
-            <span class="hero-label">СОНГИНОХАЙРХАН ДҮҮРГИЙН ТАТВАРЫН ХЭЛТЭС</span>
+            <span class="hero-label">
+                СОНГИНОХАЙРХАН ДҮҮРГИЙН ТАТВАРЫН ХЭЛТЭС
+            </span>
+
             <h1>Нээлттэй мэдээллийн<br>цахим самбар</h1>
-            <p>Иргэд та бүхэн шаардлагатай мэдээллээ нэг дороос хялбар, шуурхай аваарай.</p>
+
+            <p>
+                Иргэд та бүхэн шаардлагатай мэдээллээ
+                нэг дороос хялбар, шуурхай аваарай.
+            </p>
 
             <div class="search-box">
                 <input type="text" id="searchInput"
@@ -45,12 +55,16 @@
         </div>
     </section>
 
-    <section class="container search-section" id="searchResults" hidden>
+    <!-- ХАЙЛТ -->
+    <section class="container search-section"
+             id="searchResults" hidden>
         <h2>Хайлтын үр дүн</h2>
         <div id="resultsList"></div>
     </section>
 
+    <!-- МЭДЭЭЛЛИЙН АНГИЛАЛ -->
     <section class="container services" id="services">
+
         <div class="section-heading">
             <span>МЭДЭЭЛЛИЙН САН</span>
             <h2>Нээлттэй мэдээллийн чиглэлүүд</h2>
@@ -58,6 +72,7 @@
         </div>
 
         <div class="service-grid">
+
             <button class="service-card" onclick="showCategory('mission')">
                 <span>🎯</span>
                 <h3>Эрхэм зорилго</h3>
@@ -120,34 +135,173 @@
                 <p>Хаяг, утас, ажиллах цаг</p>
                 <b>Дэлгэрэнгүй →</b>
             </button>
+
         </div>
     </section>
 
-    <section class="container information-section" id="informationSection" hidden>
+    <!-- МЭДЭЭЛЛИЙН ДЭЛГЭРЭНГҮЙ -->
+    <section class="container information-section"
+             id="informationSection" hidden>
         <button class="back-button" onclick="goHome()">← Буцах</button>
         <div id="informationContent"></div>
     </section>
 
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+        <h2>❓ Түгээмэл асуулт, хариулт</h2>
+        <p>Иргэдийн хамгийн их асуудаг асуултууд</p>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                Татварын тайлангаа хаана гаргах вэ? +
+            </button>
+            <div class="faq-answer">
+                eTax цахим системд нэвтэрч татварын тайлангаа гаргах боломжтой.
+                <a href="https://etax.mta.mn/" target="_blank">
+                    eTax системд нэвтрэх →
+                </a>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                Татварын өрөө хэрхэн шалгах вэ? +
+            </button>
+            <div class="faq-answer">
+                eTax системд нэвтэрч өөрийн татварын өр төлбөрийг шалгана уу.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                Татвараа хэрхэн төлөх вэ? +
+            </button>
+            <div class="faq-answer">
+                eTax систем болон банкны цахим үйлчилгээг ашиглан татвараа төлөх боломжтой.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+                Өргөдөл, гомдол хэрхэн гаргах вэ? +
+            </button>
+            <div class="faq-answer">
+                Холбогдох байгууллагад бичгээр эсвэл албан ёсны цахим сувгаар гаргана.
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminSection" class="admin-section">
+
+        <h2>⚙️ Админ удирдлага</h2>
+        <p>Мэдээллийн удирдлагын хэсэг</p>
+
+        <div class="admin-login">
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Нууц үг оруулна уу"
+            >
+            <button onclick="adminLogin()">Нэвтрэх</button>
+        </div>
+
+        <div id="adminPanel" hidden>
+
+            <h3>📝 Мэдээлэл засварлах</h3>
+
+            <label for="adminCategory">Ангилал сонгох</label>
+
+            <select id="adminCategory">
+                <option value="mission">Эрхэм зорилго</option>
+                <option value="report">Тайлан, үнэлгээ</option>
+                <option value="complaint">Өргөдөл, гомдол</option>
+                <option value="antiCorruption">Авлигын эсрэг үйл ажиллагаа</option>
+                <option value="transparency">Үйл ажиллагааны ил тод байдал</option>
+                <option value="procurement">Худалдан авах ажиллагаа</option>
+                <option value="budget">Төсөв, санхүү</option>
+                <option value="glass">Шилэн данс</option>
+                <option value="contact">Холбоо барих</option>
+            </select>
+
+            <label for="adminTitle">Мэдээллийн гарчиг</label>
+            <input
+                type="text"
+                id="adminTitle"
+                placeholder="Гарчиг"
+            >
+
+            <label for="adminDetail">Мэдээллийн тайлбар</label>
+            <textarea
+                id="adminDetail"
+                placeholder="Мэдээллийн дэлгэрэнгүй"
+            ></textarea>
+
+            <button onclick="saveAdminInfo()">Хадгалах</button>
+            <button onclick="adminLogout()">Гарах</button>
+
+        </div>
+    </section>
+
+<!-- САНАЛ ХҮСЭЛТ -->
+<section class="feedback-section">
+    <div class="container">
+        <span>ИРГЭДИЙН ОРОЛЦОО</span>
+        <h2>Таны санал бидэнд чухал</h2>
+        <p>
+            Та санал, хүсэлт, өргөдөл болон гомдлоо
+            цахимаар илгээнэ үү.
+        </p>
+
+        <a
+            href="https://forms.gle/LygNQq57Nv5oWj3A9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="feedback-button"
+        >
+            📝 Санал хүсэлт илгээх →
+        </a>
+    </div>
+</section>
+
+    <!-- ХОЛБОО БАРИХ -->
     <section class="contact-section" id="contact">
         <div class="container">
             <span>ХОЛБОО БАРИХ</span>
             <h2>Танд туслахад бид бэлэн байна</h2>
-            <div class="contact-grid">
-                <div>
-                    <strong>📞 Утас</strong>
-                    <p>89836626</p>
-                </div>
-                <div>
-                    <strong>🕒 Ажиллах цаг</strong>
-                    <p>08:00 – 17:00</p>
-                </div>
-                <div>
-                    <strong>📍 Хаяг</strong>
-                    <p>Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо</p>
-                </div>
-            </div>
-        </div>
+
+           
+<div class="contact-grid">
+
+    <div>
+        <strong>📞 Утас</strong>
+        <p>
+            <a href="tel:89836626">89836626 — Шууд залгах</a>
+        </p>
+    </div>
+
+    <div>
+        <strong>🕒 Ажиллах цаг</strong>
+        <p>08:00 – 17:00</p>
+    </div>
+
+    <div>
+        <strong>📍 Хаяг</strong>
+        <p>
+            <a
+                href="https://www.google.com/maps/search/?api=1&query=SonginoKhairkhan+District+18th+Khoroo+Ulaanbaatar+Mongolia"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Сонгинохайрхан дүүрэг, 18-р хороо — Газрын зураг харах
+            </a>
+        </p>
+    </div>
+
+</div>
+
     </section>
+
 </main>
 
 <footer>
@@ -156,5 +310,6 @@
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
