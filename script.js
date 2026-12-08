@@ -145,8 +145,8 @@ const informationData = {
         items: [
             {
                 name: "Утас",
-                detail: "8983-6626",
-                link: "tel:89836626",
+                detail: "7018-1288",
+                link: "tel:70181288",
                 linkText: "Шууд залгах"
             },
             {
