@@ -765,7 +765,10 @@
     text-decoration: underline;
 }
 
-/* ADMIN SECTION - PUBLIC VIEW HIDE */
-#adminSection {
+/* ADMIN SECTION - HIDE FROM PUBLIC */
+section#adminSection {
     display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
 }
