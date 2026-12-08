@@ -1,218 +1,289 @@
 
-<!DOCTYPE html>
-<html lang="mn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Сонгинохайрхан дүүргийн Татварын хэлтсийн мэдээллийн цахим самбар">
-    <title>СХД | Татварын мэдээллийн самбар</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+const informationData = {
+    mission: {
+        title: "🎯 Эрхэм зорилго",
+        description: "Сонгинохайрхан дүүргийн Татварын хэлтсийн эрхэм зорилго, чиг үүргийн мэдээлэл.",
+        items: [
+            {
+                name: "Байгууллагын үндсэн чиг үүрэг",
+                detail: "Татварын хууль тогтоомжийн хэрэгжилтийг хангах, татвар төлөгчдөд үйлчилгээг хүртээмжтэй хүргэх, татварын боловсролыг дээшлүүлэхэд чиглэнэ."
+            },
+            {
+                name: "Иргэдэд үзүүлэх үйлчилгээ",
+                detail: "Татвар төлөгчдөд мэдээлэл, зөвлөгөө өгөх, татварын бүртгэл болон тайлагналтай холбоотой үйлчилгээг хүргэнэ."
+            }
+        ]
+    },
 
-    <!-- HEADER -->
-    <header class="header">
-        <div class="container header-inner">
-            <a href="#" class="logo" onclick="goHome()">
-                <span class="logo-icon">Т</span>
-                <span>
-                    <strong>ТАТВАР</strong>
-                    <small>Сонгинохайрхан дүүрэг</small>
-                </span>
-            </a>
+    report: {
+        title: "📊 Тайлан, үнэлгээ",
+        description: "Байгууллагын үйл ажиллагааны тайлан, үнэлгээтэй холбоотой мэдээлэл.",
+        items: [
+            {
+                name: "Үйл ажиллагааны тайлан",
+                detail: "Байгууллагын тухайн жилийн үйл ажиллагааны тайлан, хэрэгжилтийн мэдээллийг энэ хэсэгт байршуулна."
+            },
+            {
+                name: "Гүйцэтгэлийн үнэлгээ",
+                detail: "Үйл ажиллагааны үр дүн, зорилтын хэрэгжилтийн талаарх мэдээллийг энд байршуулна."
+            }
+        ]
+    },
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Цэс нээх">☰</button>
+    complaint: {
+        title: "📝 Өргөдөл, гомдол",
+        description: "Иргэд өргөдөл, гомдол гаргахтай холбоотой мэдээлэл.",
+        items: [
+            {
+                name: "Өргөдөл, хүсэлт гаргах",
+                detail: "Өргөдөл, хүсэлтээ холбогдох байгууллагад бичгээр болон албан ёсны цахим сувгаар гаргана."
+            },
+            {
+                name: "Гомдол гаргах",
+                detail: "Татварын үйлчилгээтэй холбоотой санал, гомдлоо холбогдох нэгжид гаргаж шийдвэрлүүлэх боломжтой."
+            },
+            {
+                name: "Анхаарах зүйл",
+                detail: "Өргөдөл, гомдолдоо овог нэр, холбоо барих мэдээлэл, асуудлын тайлбараа тодорхой бичнэ үү."
+            }
+        ]
+    },
 
-            <nav class="nav" id="nav">
-                <a href="#home" onclick="goHome()">Нүүр</a>
-                <a href="#services">Үйлчилгээ</a>
-                <a href="#faq">Асуулт хариулт</a>
-                <a href="#feedback">Санал хүсэлт</a>
-                <a href="#contact">Холбоо барих</a>
-            </nav>
-        </div>
-    </header>
+    antiCorruption: {
+        title: "⚖️ Авлигын эсрэг үйл ажиллагаа",
+        description: "Авлигаас урьдчилан сэргийлэх, шударга байдлыг дэмжих мэдээлэл.",
+        items: [
+            {
+                name: "Авлигын эсрэг бодлого",
+                detail: "Төрийн үйлчилгээг ил тод, шударга, хариуцлагатай хүргэх зарчмыг баримтална."
+            },
+            {
+                name: "Мэдээлэл өгөх",
+                detail: "Авлига, ашиг сонирхлын зөрчилтэй холбоотой асуудлаар холбогдох эрх бүхий байгууллагад мэдээлэл гаргаж болно."
+            }
+        ]
+    },
 
-    <main>
-        <!-- HERO -->
-        <section class="hero" id="home">
-            <div class="container hero-content">
-                <span class="eyebrow">ЦАХИМ МЭДЭЭЛЛИЙН САМБАР</span>
-                <h1>Татварын мэдээллээ<br>нэг дороос аваарай.</h1>
-                <p>
-                    Татварын үйлчилгээ, төлбөр, бүрдүүлэх материал
-                    болон хэрэгтэй мэдээллээ хялбархан хайж олоорой.
-                </p>
+    transparency: {
+        title: "🏛️ Үйл ажиллагааны ил тод байдал",
+        description: "Байгууллагын үйл ажиллагаа, шийдвэр болон нээлттэй мэдээлэл.",
+        items: [
+            {
+                name: "Байгууллагын үйл ажиллагаа",
+                detail: "Байгууллагын бүтэц, чиг үүрэг, үйл ажиллагааны талаарх мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Хүний нөөцийн мэдээлэл",
+                detail: "Хүний нөөцийн бодлого, сонгон шалгаруулалттай холбоотой мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Ил тод мэдээлэл",
+                detail: "Хуулиар нээлттэй байхаар заасан мэдээллийг холбогдох журмын дагуу нийтэлнэ."
+            }
+        ]
+    },
 
-                <div class="search-box">
-                    <span>⌕</span>
-                    <input type="search" id="searchInput"
-                        placeholder="Мэдээлэл хайх..."
-                        aria-label="Татварын мэдээлэл хайх">
-                    <button onclick="searchInfo()">Хайх</button>
-                </div>
-            </div>
-        </section>
+    procurement: {
+        title: "📋 Худалдан авах ажиллагаа",
+        description: "Байгууллагын худалдан авах ажиллагааны мэдээлэл.",
+        items: [
+            {
+                name: "Төлөвлөгөө",
+                detail: "Худалдан авах ажиллагааны батлагдсан төлөвлөгөө, мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Тендерийн мэдээлэл",
+                detail: "Зарлагдсан тендер болон холбогдох мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Үр дүн",
+                detail: "Худалдан авах ажиллагааны үр дүн, тайланг энд байршуулна."
+            }
+        ]
+    },
 
-        <!-- SEARCH RESULTS -->
-        <section class="container search-results" id="searchResults" hidden>
-            <h2>Хайлтын үр дүн</h2>
-            <div id="resultsList"></div>
-        </section>
+    budget: {
+        title: "💰 Төсөв, санхүү",
+        description: "Байгууллагын төсөв, санхүүгийн мэдээлэл.",
+        items: [
+            {
+                name: "Төсвийн мэдээлэл",
+                detail: "Батлагдсан төсөв, төсвийн хуваарилалт болон хэрэгжилтийн мэдээллийг энд байршуулна."
+            },
+            {
+                name: "Санхүүгийн тайлан",
+                detail: "Санхүүгийн тайлан, холбогдох мэдээллийг энд байршуулна."
+            }
+        ]
+    },
 
-        <!-- SERVICES -->
-        <section class="section container" id="services">
-            <div class="section-heading">
-                <span class="eyebrow">МЭДЭЭЛЛИЙН САН</span>
-                <h2>Танд хэрэгтэй мэдээлэл</h2>
-                <p>Доорх ангиллаас өөрт хэрэгтэй үйлчилгээг сонгоно уу.</p>
-            </div>
+    glass: {
+        title: "🔍 Шилэн данс",
+        description: "Төсөв, санхүүгийн мэдээллийн ил тод байдлыг хангах шилэн дансны мэдээлэл.",
+        items: [
+            {
+                name: "Шилэн дансны мэдээлэл",
+                detail: "Байгууллагын шилэн дансны мэдээллийг албан ёсны цахим системээс харах боломжтой.",
+                link: "https://shilendans.gov.mn/"
+            }
+        ]
+    },
 
-            <div class="service-grid">
-                <button class="service-card" onclick="showCategory('service')">
-                    <span class="service-icon">01</span>
-                    <h3>Татварын үйлчилгээ</h3>
-                    <p>Татвар төлөгчийн бүртгэл, тодорхойлолт болон бусад үйлчилгээ.</p>
-                    <span class="card-link">Дэлгэрэнгүй →</span>
-                </button>
+    contact: {
+        title: "📞 Холбоо барих",
+        description: "Сонгинохайрхан дүүргийн Татварын хэлтсийн холбоо барих мэдээлэл.",
+        items: [
+            {
+                name: "Утас",
+                detail: "89836626"
+            },
+            {
+                name: "Ажиллах цаг",
+                detail: "Даваа–Баасан: 08:00–17:00"
+            },
+            {
+                name: "Хаяг",
+                detail: "Улаанбаатар хот, Сонгинохайрхан дүүрэг, 18-р хороо."
+            }
+        ]
+    }
+};
 
-                <button class="service-card" onclick="showCategory('payment')">
-                    <span class="service-icon">02</span>
-                    <h3>Татвар төлөх заавар</h3>
-                    <p>Татварын мэдээлэл шалгах, төлбөр төлөх заавар.</p>
-                    <span class="card-link">Дэлгэрэнгүй →</span>
-                </button>
+const faqData = [
+    {
+        question: "Татварын тайлангаа хаана гаргах вэ?",
+        answer: "Татварын цахим системээр нэвтэрч тайлангаа гаргах боломжтой."
+    },
+    {
+        question: "Татварын өрөө хэрхэн шалгах вэ?",
+        answer: "eTax системд нэвтэрч өөрийн татварын мэдээлэл болон өр төлбөрөө шалгана уу."
+    },
+    {
+        question: "Татвар төлөх зааврыг хаанаас авах вэ?",
+        answer: "eTax систем болон татварын байгууллагын албан ёсны мэдээллийн сувгаас заавар авна уу."
+    },
+    {
+        question: "Хэрхэн өргөдөл, гомдол гаргах вэ?",
+        answer: "Холбогдох байгууллагад бичгээр эсвэл албан ёсны цахим сувгаар өргөдөл, гомдлоо гаргаж болно."
+    }
+];
 
-                <button class="service-card" onclick="showCategory('document')">
-                    <span class="service-icon">03</span>
-                    <h3>Бүрдүүлэх материал</h3>
-                    <p>Үйлчилгээ авахад шаардлагатай бичиг баримт.</p>
-                    <span class="card-link">Дэлгэрэнгүй →</span>
-                </button>
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
-                <button class="service-card" onclick="showCategory('benefit')">
-                    <span class="service-icon">04</span>
-                    <h3>Татварын хөнгөлөлт</h3>
-                    <p>Хөнгөлөлт, чөлөөлөлтийн талаарх мэдээлэл.</p>
-                    <span class="card-link">Дэлгэрэнгүй →</span>
-                </button>
-            </div>
-        </section>
+function goHome() {
+    document.getElementById("informationSection").hidden = true;
+    document.getElementById("searchResults").hidden = true;
 
-        <!-- INFORMATION VIEW -->
-        <section class="section container information-section" id="informationSection" hidden>
-            <button class="back-button" onclick="goHome()">← Буцах</button>
-            <div id="informationContent"></div>
-        </section>
+    const nav = document.getElementById("navMenu");
+    if (nav) nav.classList.remove("active");
 
-        <!-- FAQ -->
-        <section class="section faq-section" id="faq">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="eyebrow">ТУСЛАМЖ</span>
-                    <h2>Түгээмэл асуулт</h2>
-                    <p>Иргэдийн хамгийн их асуудаг асуултууд.</p>
-                </div>
-                <div class="faq-list" id="faqList"></div>
-            </div>
-        </section>
+    document.getElementById("services").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
-        <!-- FEEDBACK -->
-        <section class="section container" id="feedback">
-            <div class="contact-panel">
-                <div>
-                    <span class="eyebrow">ИРГЭДИЙН ОРОЛЦОО</span>
-                    <h2>Санал хүсэлтээ илгээнэ үү.</h2>
-                    <p>
-                        Татварын үйлчилгээтэй холбоотой санал,
-                        хүсэлт, гомдол болон асуултаа бидэнд илгээгээрэй.
-                    </p>
-                </div>
+function showCategory(category) {
+    const data = informationData[category];
 
-                <div>
-                    <a href="https://forms.gle/LygNQq57Nv5oWj3A9"
+    if (!data) return;
+
+    const content = document.getElementById("informationContent");
+
+    content.innerHTML = `
+        <h2>${escapeHTML(data.title)}</h2>
+        <p>${escapeHTML(data.description)}</p>
+        ${data.items.map(item => `
+            <div class="information-item">
+                <h3>${escapeHTML(item.name)}</h3>
+                <p>${escapeHTML(item.detail)}</p>
+                ${item.link ? `
+                    <a href="${escapeHTML(item.link)}"
                        target="_blank"
-                       rel="noopener noreferrer"
-                       class="primary-button"
-                       style="display:inline-block; text-decoration:none;">
-                        Санал хүсэлт илгээх →
+                       rel="noopener noreferrer">
+                       Албан ёсны системд нэвтрэх →
                     </a>
-                </div>
+                ` : ""}
             </div>
-        </section>
+        `).join("")}
+    `;
 
-        <!-- CONTACT -->
-        <section class="section container" id="contact">
-            <div class="contact-panel">
-                <div>
-                    <span class="eyebrow">ХОЛБОО БАРИХ</span>
-                    <h2>Бид танд туслахад бэлэн.</h2>
-                    <p>Нэмэлт мэдээлэл авах бол манай хэлтэст хандана уу.</p>
-                </div>
+    document.getElementById("searchResults").hidden = true;
+    document.getElementById("informationSection").hidden = false;
 
-                <div class="contact-details">
-                    <p><strong>Утас:</strong> <a href="tel:89836626">89836626</a></p>
-                    <p><strong>Ажлын цаг:</strong> 08:00–17:00</p>
-                    <p><strong>Хаяг:</strong> Улаанбаатар хот, СХД, 18-р хороо</p>
-                </div>
-            </div>
-        </section>
-    </main>
+    document.getElementById("informationSection").scrollIntoView({
+        behavior: "smooth"
+    });
 
-    <!-- ADMIN BUTTON -->
-    <button class="admin-button" onclick="openAdmin()">⚙ Админ</button>
+    const nav = document.getElementById("navMenu");
+    if (nav) nav.classList.remove("active");
+}
 
-    <!-- ADMIN MODAL -->
-    <div class="modal" id="adminModal" hidden>
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeAdmin()">✕</button>
+function searchInfo() {
+    const input = document.getElementById("searchInput");
+    const keyword = input.value.trim().toLowerCase();
 
-            <div id="adminLogin">
-                <span class="eyebrow">УДИРДЛАГА</span>
-                <h2>Админ нэвтрэх</h2>
-                <p>Мэдээлэл удирдах хэсэгт нэвтэрнэ үү.</p>
-                <input type="password" id="adminPassword" placeholder="Админы нууц үг">
-                <button class="primary-button" onclick="adminLogin()">Нэвтрэх</button>
-                <p class="form-message" id="loginMessage"></p>
-                <small>Анхаар: Энэ нь зөвхөн туршилтын хамгаалалт юм.</small>
-            </div>
+    const resultsSection = document.getElementById("searchResults");
+    const resultsList = document.getElementById("resultsList");
 
-            <div id="adminPanel" hidden>
-                <span class="eyebrow">УДИРДЛАГЫН ХЭСЭГ</span>
-                <h2>Мэдээлэл удирдах</h2>
-                <p>Шинэ мэдээлэл нэмэх эсвэл устгах боломжтой.</p>
+    if (!keyword) {
+        alert("Хайх мэдээллээ бичнэ үү.");
+        input.focus();
+        return;
+    }
 
-                <label for="newInfoTitle">Мэдээллийн гарчиг</label>
-                <input id="newInfoTitle" type="text" placeholder="Гарчиг бичнэ үү">
+    let results = [];
 
-                <label for="newInfoText">Мэдээллийн агуулга</label>
-                <textarea id="newInfoText" rows="4" placeholder="Мэдээллээ бичнэ үү"></textarea>
+    Object.entries(informationData).forEach(([category, data]) => {
+        data.items.forEach(item => {
+            const text = (
+                data.title + " " +
+                data.description + " " +
+                item.name + " " +
+                item.detail
+            ).toLowerCase();
 
-                <label for="newInfoCategory">Ангилал</label>
-                <select id="newInfoCategory">
-                    <option value="service">Татварын үйлчилгээ</option>
-                    <option value="payment">Татвар төлөх заавар</option>
-                    <option value="document">Бүрдүүлэх материал</option>
-                    <option value="benefit">Татварын хөнгөлөлт</option>
-                </select>
+            if (text.includes(keyword)) {
+                results.push({
+                    category,
+                    title: item.name,
+                    detail: item.detail
+                });
+            }
+        });
+    });
 
-                <button class="primary-button" onclick="addAdminInfo()">Мэдээлэл нэмэх</button>
+    resultsList.innerHTML = results.length
+        ? results.map(item => `
+            <article>
+                <h3>${escapeHTML(item.title)}</h3>
+                <p>${escapeHTML(item.detail)}</p>
+                <button onclick="showCategory('${escapeHTML(item.category)}')">
+                    Дэлгэрэнгүй үзэх →
+                </button>
+            </article>
+        `).join("")
+        : "<p>Уучлаарай, таны хайсан мэдээлэл олдсонгүй.</p>";
 
-                <h3>Нэмсэн мэдээлэл</h3>
-                <div id="adminInfoList"></div>
+    document.getElementById("informationSection").hidden = true;
+    resultsSection.hidden = false;
 
-                <button class="logout-button" onclick="adminLogout()">Гарах</button>
-            </div>
-        </div>
-    </div>
+    resultsSection.scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 Сонгинохайрхан дүүргийн Татварын хэлтэс</p>
-            <small>Мэдээллийн цахим самбар</small>
-        </div>
-    </footer>
+document.getElementById("searchInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") searchInfo();
+});
 
-    <script src="script.js"></script>
-</body>
-</html>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("active");
+}
